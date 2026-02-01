@@ -1,0 +1,24 @@
+interface OurStoryProps {
+  title: string;
+  content: string;
+}
+
+export const OurStory = ({ title, content }: OurStoryProps) => {
+  return (
+    <section className="px-4 py-8">
+      <h2 className="text-menu-green text-xl font-semibold tracking-widest uppercase text-center mb-6">
+        {title}
+      </h2>
+      <div className="flex flex-col items-center gap-6">
+        <img
+          src="https://caballoslavereda.es/wp-content/uploads/2025/08/8.png"
+          alt="Nuestra familia"
+          className="w-48 h-auto rounded-lg shadow-md"
+        />
+        <p className="text-menu-green-muted text-sm leading-relaxed text-center max-w-md">
+          {content}
+        </p>
+      </div>
+    </section>
+  );
+};

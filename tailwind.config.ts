@@ -57,6 +57,12 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Menu specific colors
+        "menu-cream": "hsl(var(--menu-cream))",
+        "menu-cream-dark": "hsl(var(--menu-cream-dark))",
+        "menu-green": "hsl(var(--menu-green))",
+        "menu-green-muted": "hsl(var(--menu-green-muted))",
+        "menu-bullet": "hsl(var(--menu-bullet))",
       },
       borderRadius: {
         lg: "var(--radius)",
