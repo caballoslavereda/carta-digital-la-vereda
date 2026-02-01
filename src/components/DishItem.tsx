@@ -13,15 +13,6 @@ export const DishItem = ({ plato, descripcion, precio, allergens, lang }: DishIt
   return (
     <div className="py-2">
       <div className="flex items-baseline gap-1">
-        {/* Allergen icons */}
-        {allergens.length > 0 && (
-          <div className="flex items-center gap-0.5 flex-shrink-0">
-            {allergens.map((allergen) => (
-              <AllergenIcon key={allergen} allergen={allergen} lang={lang} />
-            ))}
-          </div>
-        )}
-        
         {/* Bullet point */}
         <span className="text-menu-bullet ml-1.5 flex-shrink-0">•</span>
         
@@ -46,6 +37,15 @@ export const DishItem = ({ plato, descripcion, precio, allergens, lang }: DishIt
         <p className="text-menu-green-muted text-sm ml-6 mt-0.5 italic">
           {descripcion}
         </p>
+      )}
+
+      {/* Allergen icons */}
+      {allergens.length > 0 && (
+        <div className="flex items-center gap-0.5 ml-6 mt-1">
+          {allergens.map((allergen) => (
+            <AllergenIcon key={allergen} allergen={allergen} lang={lang} />
+          ))}
+        </div>
       )}
     </div>
   );
