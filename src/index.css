@@ -2,59 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Definition of the design system - Restaurant Menu Theme
+   All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Menu theme colors */
+    --menu-cream: 40 33% 94%;
+    --menu-cream-dark: 40 25% 88%;
+    --menu-green: 150 22% 30%;
+    --menu-green-muted: 150 12% 50%;
+    --menu-bullet: 0 0% 7%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Default shadcn tokens mapped to menu theme */
+    --background: 40 33% 94%;
+    --foreground: 150 22% 30%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: 40 33% 94%;
+    --card-foreground: 150 22% 30%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --popover: 40 33% 94%;
+    --popover-foreground: 150 22% 30%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --primary: 150 22% 30%;
+    --primary-foreground: 40 33% 94%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: 40 25% 88%;
+    --secondary-foreground: 150 22% 30%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 40 25% 88%;
+    --muted-foreground: 150 12% 50%;
+
+    --accent: 40 25% 88%;
+    --accent-foreground: 150 22% 30%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 150 22% 80%;
+    --input: 150 22% 80%;
+    --ring: 150 22% 30%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 40 33% 94%;
+    --sidebar-foreground: 150 22% 30%;
+    --sidebar-primary: 150 22% 30%;
+    --sidebar-primary-foreground: 40 33% 94%;
+    --sidebar-accent: 40 25% 88%;
+    --sidebar-accent-foreground: 150 22% 30%;
+    --sidebar-border: 150 22% 80%;
+    --sidebar-ring: 150 22% 30%;
   }
-
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
