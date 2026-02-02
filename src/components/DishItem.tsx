@@ -13,24 +13,26 @@ interface DishItemProps {
 export const DishItem = ({ plato, descripcion, precio, allergens, lang, image }: DishItemProps) => {
   return (
     <div className="py-2">
-      <div className="flex items-baseline gap-1">
+      <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
         {/* Bullet point */}
         <span className="text-menu-bullet ml-1.5 flex-shrink-0">•</span>
         
         {/* Dish name */}
-        <span className="text-menu-green font-medium ml-1 flex-shrink-0">
+        <span className="text-menu-green font-medium ml-1">
           {plato}
         </span>
         
-        {/* Dotted leader */}
-        <div className="flex-grow border-b border-dotted border-menu-green-muted mx-1 mb-1" />
-        
-        {/* Price */}
-        {precio && (
-          <span className="text-menu-green font-medium flex-shrink-0">
-            {precio}
-          </span>
-        )}
+        <div className="flex w-full items-baseline gap-1 sm:w-auto sm:flex-grow">
+          {/* Dotted leader */}
+          <div className="flex-grow border-b border-dotted border-menu-green-muted mx-1 mb-1" />
+          
+          {/* Price */}
+          {precio && (
+            <span className="text-menu-green font-medium flex-shrink-0">
+              {precio}
+            </span>
+          )}
+        </div>
       </div>
       
       {/* Description */}
