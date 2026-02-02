@@ -46,6 +46,7 @@ export interface MergedDish {
   id: number;
   seccion: string;
   plato: string;
+  platoEs: string; // Original Spanish name for image matching
   descripcion: string | null;
   precio: string | null;
   allergens: string[];

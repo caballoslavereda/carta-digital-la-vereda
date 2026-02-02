@@ -7,9 +7,10 @@ interface DishItemProps {
   precio: string | null;
   allergens: AllergenKey[];
   lang: 'es' | 'en' | 'fr';
+  image?: string | null;
 }
 
-export const DishItem = ({ plato, descripcion, precio, allergens, lang }: DishItemProps) => {
+export const DishItem = ({ plato, descripcion, precio, allergens, lang, image }: DishItemProps) => {
   return (
     <div className="py-2">
       <div className="flex items-baseline gap-1">
@@ -45,6 +46,17 @@ export const DishItem = ({ plato, descripcion, precio, allergens, lang }: DishIt
           {allergens.map((allergen) => (
             <AllergenIcon key={allergen} allergen={allergen} lang={lang} />
           ))}
+        </div>
+      )}
+
+      {/* Dish image */}
+      {image && (
+        <div className="ml-6 mt-2">
+          <img
+            src={image}
+            alt={plato}
+            className="w-48 h-auto rounded-lg shadow-md"
+          />
         </div>
       )}
     </div>

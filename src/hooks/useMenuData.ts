@@ -80,6 +80,7 @@ export const useMenuData = (lang: Lang): MenuData => {
             id: dish.id,
             seccion: langData?.seccion ?? dish.seccion,
             plato: langData?.plato ?? dish.plato,
+            platoEs: dish.plato, // Keep original Spanish name for image matching
             descripcion: langData?.descripcion ?? dish.descripcion,
             precio: dish.precio,
             allergens,
