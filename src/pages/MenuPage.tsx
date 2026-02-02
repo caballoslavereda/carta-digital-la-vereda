@@ -2,6 +2,7 @@ import { useParams, Navigate } from 'react-router-dom';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { OurStory } from '@/components/OurStory';
 import { MenuSection } from '@/components/MenuSection';
+import { AllergensLegend } from '@/components/AllergensLegend';
 import { useMenuData } from '@/hooks/useMenuData';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -81,6 +82,12 @@ const MenuPage = () => {
             ))
           )}
         </div>
+
+        {/* Divider */}
+        <div className="border-t border-menu-green/20 mx-8 my-4" />
+
+        {/* Allergens Legend */}
+        <AllergensLegend lang={validLang} />
       </div>
     </div>
   );
