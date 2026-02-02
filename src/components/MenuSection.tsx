@@ -1,5 +1,6 @@
 import { DishItem } from './DishItem';
 import { MergedDish, AllergenKey } from '@/lib/supabase';
+import { getDishImage } from '@/lib/dishImages';
 
 interface MenuSectionProps {
   title: string;
@@ -22,6 +23,7 @@ export const MenuSection = ({ title, dishes, lang }: MenuSectionProps) => {
             precio={dish.precio}
             allergens={dish.allergens as AllergenKey[]}
             lang={lang}
+            image={getDishImage(dish.platoEs)}
           />
         ))}
       </div>

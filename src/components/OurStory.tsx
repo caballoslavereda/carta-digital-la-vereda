@@ -1,3 +1,5 @@
+import familiaImage from '@/assets/familia.jpg';
+
 interface OurStoryProps {
   title: string;
   content: string;
@@ -11,7 +13,7 @@ export const OurStory = ({ title, content }: OurStoryProps) => {
       </h2>
       <div className="flex flex-col items-center gap-6">
         <img
-          src="https://caballoslavereda.es/wp-content/uploads/2025/08/8.png"
+          src={familiaImage}
           alt="Nuestra familia"
           className="w-48 h-auto rounded-lg shadow-md"
         />
