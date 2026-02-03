@@ -53,11 +53,11 @@ export const DishItem = ({ plato, descripcion, precio, allergens, lang, image }:
 
       {/* Dish image */}
       {image && (
-        <div className="ml-6 mt-2">
+        <div className="mt-2">
           <img
             src={image}
             alt={plato}
-            className="w-48 h-auto rounded-lg shadow-md"
+            className="w-full max-w-sm h-auto rounded-lg shadow-md"
           />
         </div>
       )}
