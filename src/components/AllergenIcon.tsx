@@ -48,7 +48,7 @@ export const AllergenIcon = ({ allergen, lang }: AllergenIconProps) => {
       <img 
         src={image} 
         alt={name} 
-        className="w-6 h-6 rounded-full bg-menu-cream object-cover"
+        className="w-6 h-6 rounded-full object-cover"
       />
     </span>
   );
