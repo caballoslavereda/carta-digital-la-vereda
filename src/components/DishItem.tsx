@@ -17,22 +17,22 @@ export const DishItem = ({ plato, descripcion, precio, allergens, lang, image }:
         {/* Bullet point */}
         <span className="text-menu-bullet ml-1.5 flex-shrink-0">•</span>
 
-        {/* Dish name */}
-        <span className="min-w-0 flex-1 text-menu-green font-medium">
-          {plato}
-        </span>
+        <div className="flex min-w-0 flex-1 items-baseline gap-1">
+          {/* Dish name */}
+          <span className="min-w-0 flex-[0_1_auto] text-menu-green font-medium">
+            {plato}
+          </span>
 
-        <div className="flex min-w-0 items-baseline gap-1">
           {/* Dotted leader */}
           <div className="min-w-[1.5rem] flex-1 border-b border-dotted border-menu-green-muted" />
-
-          {/* Price */}
-          {precio && (
-            <span className="text-menu-green font-medium flex-shrink-0">
-              {precio}
-            </span>
-          )}
         </div>
+
+        {/* Price */}
+        {precio && (
+          <span className="text-menu-green font-medium flex-shrink-0">
+            {precio}
+          </span>
+        )}
       </div>
       
       {/* Description */}
