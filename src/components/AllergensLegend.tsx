@@ -54,7 +54,7 @@ export const AllergensLegend = ({ lang }: AllergensLegendProps) => {
       <img
         src={allergenImages[allergen]}
         alt={allergenNames[allergen][lang]}
-        className="w-12 h-12 rounded-full bg-menu-cream object-contain"
+        className="w-12 h-12 rounded-full object-cover"
       />
       <span className="text-[10px] text-menu-green-muted text-center leading-tight max-w-[48px]">
         {allergenNames[allergen][lang]}
