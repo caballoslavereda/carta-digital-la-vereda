@@ -74,31 +74,32 @@ const MenuPage = () => {
         {/* Divider */}
         <div className="border-t border-menu-green/20 mx-8 my-4" />
 
-        {/* Tabs: CARTA / VINOS */}
-        <div className="px-4 mb-6">
-          <div className="flex rounded-md border border-menu-green/30 overflow-hidden">
+        {/* Tabs: CARTA / VINOS — folder/Excel style */}
+        <div className="px-4 mb-0">
+          <div className="flex items-end border-b border-menu-green/30">
             <button
               onClick={() => handleTabChange('carta')}
-              className={`flex-1 py-2 text-sm font-semibold tracking-widest uppercase transition-colors ${
+              className={`relative flex-1 py-2.5 text-sm font-semibold tracking-widest uppercase transition-colors rounded-t-md border border-b-0 -mb-px ${
                 activeTab === 'carta'
-                  ? 'bg-menu-green text-menu-cream'
-                  : 'bg-menu-cream text-menu-green hover:bg-menu-cream-dark'
+                  ? 'bg-menu-cream text-menu-green border-menu-green/30 z-10'
+                  : 'bg-menu-cream-dark text-menu-green-muted border-menu-green/20 hover:bg-menu-cream hover:text-menu-green'
               }`}
             >
               {tabLabels[validLang].carta}
             </button>
             <button
               onClick={() => handleTabChange('vinos')}
-              className={`flex-1 py-2 text-sm font-semibold tracking-widest uppercase transition-colors border-l border-menu-green/30 ${
+              className={`relative flex-1 py-2.5 text-sm font-semibold tracking-widest uppercase transition-colors rounded-t-md border border-b-0 -mb-px ml-1 ${
                 activeTab === 'vinos'
-                  ? 'bg-menu-green text-menu-cream'
-                  : 'bg-menu-cream text-menu-green hover:bg-menu-cream-dark'
+                  ? 'bg-menu-cream text-menu-green border-menu-green/30 z-10'
+                  : 'bg-menu-cream-dark text-menu-green-muted border-menu-green/20 hover:bg-menu-cream hover:text-menu-green'
               }`}
             >
               {tabLabels[validLang].vinos}
             </button>
           </div>
         </div>
+        <div className="mb-6" />
 
         {/* Content anchor */}
         <div ref={contentRef} />
