@@ -32,9 +32,28 @@ export const useWineData = (lang: Lang): WineData => {
       setError(null);
 
       try {
+        // Step 1: Get active IDs from vinos_es (source of truth for activo field)
+        const { data: activeData, error: activeError } = await supabase
+          .from('vinos_es')
+          .select('id')
+          .eq('activo', true)
+          .order('id', { ascending: true });
+
+        if (activeError) throw activeError;
+
+        const activeIds = (activeData ?? []).map((row: { id: number }) => row.id);
+
+        if (activeIds.length === 0) {
+          cache[lang] = [];
+          setWines([]);
+          return;
+        }
+
+        // Step 2: Fetch wines in the requested language, filtered by active IDs
         const { data, error: fetchError } = await supabase
           .from(`vinos_${lang}`)
           .select('*')
+          .in('id', activeIds)
           .order('id', { ascending: true });
 
         if (fetchError) throw fetchError;
