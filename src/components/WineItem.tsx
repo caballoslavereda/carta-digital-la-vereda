@@ -1,3 +1,4 @@
+import { Wine as WineIcon } from 'lucide-react';
 import { Wine, sommerlierRecommendation } from '@/lib/supabase';
 
 interface WineItemProps {
@@ -41,8 +42,11 @@ export const WineItem = ({ wine, lang }: WineItemProps) => {
 
       {/* Sommelier recommendation */}
       {wine.recomendacion_enologo && (
-        <p className="text-menu-green text-sm ml-6 mt-0.5 font-bold">
-          {sommerlierRecommendation[lang]}
+        <p className="text-menu-green text-sm ml-6 mt-0.5">
+          <span className="inline-flex items-center gap-1">
+            <strong>{sommerlierRecommendation[lang]}</strong>
+            <WineIcon className="h-4 w-4 opacity-80 flex-shrink-0" aria-hidden="true" />
+          </span>
         </p>
       )}
     </div>
