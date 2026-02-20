@@ -1,7 +1,9 @@
+import { useRef, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { OurStory } from '@/components/OurStory';
 import { MenuSection } from '@/components/MenuSection';
+import { WineMenu } from '@/components/WineMenu';
 import { AllergensLegend } from '@/components/AllergensLegend';
 import { useMenuData } from '@/hooks/useMenuData';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -12,11 +14,20 @@ const storyTitles = {
   fr: 'Notre Histoire',
 };
 
+const tabLabels = {
+  es: { carta: 'Carta', vinos: 'Vinos' },
+  en: { carta: 'Menu', vinos: 'Wines' },
+  fr: { carta: 'Carte', vinos: 'Vins' },
+};
+
 type Lang = 'es' | 'en' | 'fr';
+type Tab = 'carta' | 'vinos';
 
 const MenuPage = () => {
   const { lang } = useParams<{ lang: string }>();
-  
+  const [activeTab, setActiveTab] = useState<Tab>('carta');
+  const contentRef = useRef<HTMLDivElement>(null);
+
   // Validate language
   if (!lang || !['es', 'en', 'fr'].includes(lang)) {
     return <Navigate to="/es" replace />;
@@ -24,6 +35,13 @@ const MenuPage = () => {
 
   const validLang = lang as Lang;
   const { historia, sections, loading, error } = useMenuData(validLang);
+
+  const handleTabChange = (tab: Tab) => {
+    setActiveTab(tab);
+    setTimeout(() => {
+      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
 
   if (error) {
     return (
@@ -56,38 +74,72 @@ const MenuPage = () => {
         {/* Divider */}
         <div className="border-t border-menu-green/20 mx-8 my-4" />
 
-        {/* Menu sections */}
-        <div className="px-4">
-          {loading ? (
-            <div className="space-y-8">
-              {[1, 2, 3].map((i) => (
-                <div key={i}>
-                  <Skeleton className="h-6 w-32 mx-auto mb-4 bg-menu-green/10" />
-                  <div className="space-y-3">
-                    {[1, 2, 3].map((j) => (
-                      <Skeleton key={j} className="h-8 w-full bg-menu-green/10" />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            Array.from(sections.entries()).map(([sectionName, dishes]) => (
-              <MenuSection
-                key={sectionName}
-                title={sectionName}
-                dishes={dishes}
-                lang={validLang}
-              />
-            ))
-          )}
+        {/* Tabs: CARTA / VINOS */}
+        <div className="px-4 mb-6">
+          <div className="flex rounded-md border border-menu-green/30 overflow-hidden">
+            <button
+              onClick={() => handleTabChange('carta')}
+              className={`flex-1 py-2 text-sm font-semibold tracking-widest uppercase transition-colors ${
+                activeTab === 'carta'
+                  ? 'bg-menu-green text-menu-cream'
+                  : 'bg-menu-cream text-menu-green hover:bg-menu-cream-dark'
+              }`}
+            >
+              {tabLabels[validLang].carta}
+            </button>
+            <button
+              onClick={() => handleTabChange('vinos')}
+              className={`flex-1 py-2 text-sm font-semibold tracking-widest uppercase transition-colors border-l border-menu-green/30 ${
+                activeTab === 'vinos'
+                  ? 'bg-menu-green text-menu-cream'
+                  : 'bg-menu-cream text-menu-green hover:bg-menu-cream-dark'
+              }`}
+            >
+              {tabLabels[validLang].vinos}
+            </button>
+          </div>
         </div>
+
+        {/* Content anchor */}
+        <div ref={contentRef} />
+
+        {/* Menu sections */}
+        {activeTab === 'carta' && (
+          <div className="px-4">
+            {loading ? (
+              <div className="space-y-8">
+                {[1, 2, 3].map((i) => (
+                  <div key={i}>
+                    <Skeleton className="h-6 w-32 mx-auto mb-4 bg-menu-green/10" />
+                    <div className="space-y-3">
+                      {[1, 2, 3].map((j) => (
+                        <Skeleton key={j} className="h-8 w-full bg-menu-green/10" />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              Array.from(sections.entries()).map(([sectionName, dishes]) => (
+                <MenuSection
+                  key={sectionName}
+                  title={sectionName}
+                  dishes={dishes}
+                  lang={validLang}
+                />
+              ))
+            )}
+          </div>
+        )}
+
+        {/* Wine menu */}
+        {activeTab === 'vinos' && <WineMenu lang={validLang} />}
 
         {/* Divider */}
         <div className="border-t border-menu-green/20 mx-8 my-4" />
 
-        {/* Allergens Legend */}
-        <AllergensLegend lang={validLang} />
+        {/* Allergens Legend — only on carta tab */}
+        {activeTab === 'carta' && <AllergensLegend lang={validLang} />}
       </div>
     </div>
   );
