@@ -52,6 +52,23 @@ export interface MergedDish {
   allergens: string[];
 }
 
+export interface Wine {
+  id: number;
+  tipo: string;
+  region: string;
+  nombre: string;
+  descripcion: string | null;
+  nota_de_cata: string;
+  recomendacion_enologo: boolean;
+  precio: string;
+}
+
+export const sommerlierRecommendation: Record<string, string> = {
+  es: 'Recomendación de nuestro enólogo',
+  en: 'Recommendation from our oenologist',
+  fr: 'Recommandation de notre œnologue',
+};
+
 // Allergen order (fixed)
 export const allergenOrder = ['gl', 'cr', 'hu', 'pe', 'ca', 'so', 'le', 'fs', 'ap', 'mo', 'se', 'su', 'al', 'ml'] as const;
 
