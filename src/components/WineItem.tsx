@@ -1,5 +1,5 @@
-import { Wine as WineIcon } from 'lucide-react';
 import { Wine, sommerlierRecommendation } from '@/lib/supabase';
+import wineGlassIcon from '@/assets/wine-glass-icon.png';
 
 interface WineItemProps {
   wine: Wine;
