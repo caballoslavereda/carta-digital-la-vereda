@@ -45,7 +45,7 @@ export const WineItem = ({ wine, lang }: WineItemProps) => {
         <p className="text-menu-green text-sm ml-6 mt-0.5">
           <span className="inline-flex items-center gap-1">
             <strong>{sommerlierRecommendation[lang]}</strong>
-            <WineIcon className="h-4 w-4 opacity-80 flex-shrink-0" aria-hidden="true" />
+            <img src={wineGlassIcon} alt="" className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
           </span>
         </p>
       )}
