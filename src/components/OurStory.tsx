@@ -17,7 +17,7 @@ export const OurStory = ({ title, content }: OurStoryProps) => {
           alt="Nuestra familia"
           className="w-full max-w-md h-auto rounded-lg shadow-md"
         />
-        <p className="text-menu-green-muted text-base leading-relaxed text-justify max-w-md">
+        <p className="text-menu-green-muted text-base leading-relaxed text-justify max-w-md whitespace-pre-line">
           {content}
         </p>
       </div>
