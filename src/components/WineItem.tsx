@@ -7,6 +7,8 @@ interface WineItemProps {
 }
 
 export const WineItem = ({ wine, lang }: WineItemProps) => {
+  const tastingNote = wine.nota_de_cata?.trim();
+
   return (
     <div className="py-2">
       <div className="flex items-baseline gap-2">
@@ -36,9 +38,11 @@ export const WineItem = ({ wine, lang }: WineItemProps) => {
       )}
 
       {/* Tasting note */}
-      <p className="text-menu-green-muted text-sm ml-6 mt-0.5 italic">
-        ({wine.nota_de_cata})
-      </p>
+      {tastingNote && (
+        <p className="text-menu-green-muted text-sm ml-6 mt-0.5 italic">
+          ({tastingNote})
+        </p>
+      )}
 
       {/* Sommelier recommendation */}
       {wine.recomendacion_enologo && (
