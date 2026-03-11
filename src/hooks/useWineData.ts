@@ -32,16 +32,18 @@ export const useWineData = (lang: Lang): WineData => {
       setError(null);
 
       try {
-        // Step 1: Get active IDs from vinos_es (source of truth for activo field)
-        const { data: activeData, error: activeError } = await supabase
+        // Step 1: Get active wines and shared fields from vinos_es (source of truth)
+        const { data: esData, error: esError } = await supabase
           .from('vinos_es')
-          .select('id')
+          .select('id, recomendacion_enologo, precio')
           .eq('activo', true)
           .order('id', { ascending: true });
 
-        if (activeError) throw activeError;
+        if (esError) throw esError;
 
-        const activeIds = (activeData ?? []).map((row: { id: number }) => row.id);
+        const activeRows = (esData ?? []) as Pick<Wine, 'id' | 'recomendacion_enologo' | 'precio'>[];
+        const activeIds = activeRows.map((row) => row.id);
+        const sharedById = new Map(activeRows.map((row) => [row.id, row]));
 
         if (activeIds.length === 0) {
           cache[lang] = [];
@@ -49,16 +51,29 @@ export const useWineData = (lang: Lang): WineData => {
           return;
         }
 
-        // Step 2: Fetch wines in the requested language, filtered by active IDs
+        // Step 2: Fetch localized wine content, filtered by active IDs
         const { data, error: fetchError } = await supabase
           .from(`vinos_${lang}`)
-          .select('*')
+          .select('id, tipo, region, nombre, descripcion, nota_de_cata')
           .in('id', activeIds)
           .order('id', { ascending: true });
 
         if (fetchError) throw fetchError;
 
-        const result = (data ?? []) as Wine[];
+        const result = ((data ?? []) as Omit<Wine, 'recomendacion_enologo' | 'precio'>[])
+          .map((wine) => {
+            const shared = sharedById.get(wine.id);
+
+            if (!shared) return null;
+
+            return {
+              ...wine,
+              recomendacion_enologo: shared.recomendacion_enologo,
+              precio: shared.precio,
+            };
+          })
+          .filter((wine): wine is Wine => wine !== null);
+
         cache[lang] = result;
         setWines(result);
       } catch (err) {
